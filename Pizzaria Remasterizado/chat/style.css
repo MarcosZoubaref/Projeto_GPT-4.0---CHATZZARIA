@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Estilos básicos para o dark mode */
+:root {
+  --bg-color: #fff;
+  --text-color: #000;
+  --footer-bg: #f1f1f1;
+  --user-message-bg: #f1f1f1;
+  --user-message-text: #000;
+  --bot-message-bg: #f09600;
+  --bot-message-text: #fff;
+  --bot-icon-border: #000020;
+  --sun-color: #f09600; /* Cor do sol */
+}
+
+.dark-mode {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --footer-bg: #1e1e1e;
+  --user-message-bg: #444;
+  --user-message-text: #e0e0e0;
+  --bot-message-bg: #a67c00;
+  --bot-message-text: #fff;
+  --bot-icon-border: #e0e0e0;
+  --moon-color: #e0e0e0; /* Cor da lua */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", serif;
+}
+
+#cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cabecalho>img {
+    margin: 30px 0;
+}
+
+/* Estilizando o botão de dark mode */
+#dark-mode-toggle {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+#dark-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+#theme-icon {
+  width: 100%;
+  height: 100%;
+  color: var(--sun-color);
+  transition: color 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.dark-mode #theme-icon {
+  color: var(--moon-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+#conteudo_principal {
+    height: calc(100vh - 143px - 79px);
+}
+
+#conteudo_principal>form {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+#div_conversa {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* Novo botão para limpar o chat */
+.btn-clear-chat {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  align-self: flex-end;
+  transition: background-color 0.3s;
+}
+
+.btn-clear-chat:hover {
+  background-color: #c82333;
+}
+
+#footer_pergunta {
+    background-color: var(--footer-bg);
+    width: 100%;
+    height: 79px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 7px;
+    padding: 1%;
+    gap: 1%;
+    transition: background-color 0.5s ease-in-out;
+}
+
+#footer_pergunta>button, 
+.div_card_conversa>button {
+    background-color: transparent;
+    border: none;
+}
+
+#footer_pergunta #microphone-button.active img {
+    filter: invert(50%) sepia(100%) saturate(2000%) hue-rotate(240deg);
+}
+
+#footer_pergunta>textarea {
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    outline: none;
+    resize: none;
+    overflow-y: auto;
+    font-size: 1em;
+    color: var(--text-color);
+    transition: color 0.5s ease-in-out;
+}
+
+/* Estilo para o botão de enviar desabilitado */
+#footer_pergunta #send-button[disabled] img {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.div_card_conversa {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.div_card_conversa>p {
+    border-radius: 7px;
+    width: 100%;
+    max-width: 468px;
+    min-height: 71px;
+    padding: 1%;
+}
+
+#div_card_conversa_chat {
+   justify-content: flex-end;
+   gap: 10px;
+}
+
+#div_card_conversa_usuario>p {
+    background-color: var(--user-message-bg);
+    color: var(--user-message-text);
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+#div_card_conversa_chat>p {
+    background-color: var(--bot-message-bg);
+    color: var(--bot-message-text);
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+/* Estilizando o botão de áudio */
+#img_audio {
+    border-radius: 29px;
+    border: 1px solid var(--bot-icon-border);
+    padding: 10px;
+    cursor: pointer;
+    transition: border 0.5s ease-in-out;
+}
+
+#img_bot {
+    border-radius: 29px;
+    border: 1px solid var(--bot-icon-border);
+    padding: 10px;
+    transition: border 0.5s ease-in-out;
+}
+
+/* Indicador de Carregamento */
+.loading-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.loading-indicator p {
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.loading-indicator.hidden {
+    display: none;
+}
